@@ -10,12 +10,12 @@ const INITIAL_STORE_SETTINGS: StoreSettings = {
   announcementTextColor: '#ffffff',
   footerStory: 'Premium tailored garments, local handcraft design, and exclusive VIP member program. Elevating style with digital textile simulations.',
   footerCopyright: '© 2026 RESTYLE Studio. Premium Tailored Apparel & VIP Loyalty Ecosystem. All rights reserved.',
-  menuShopText: 'Shop Catalog ဝယ်ယူရန်',
-  menuLoyaltyText: 'VIP Loyalty Hub အဖွဲ့ဝင်',
-  menuAffiliateText: 'Affiliate Tracking ဆင့်ပွားလင့်ခ်',
-  menuGuidesText: 'Guide လမ်းညွှန်ချက်',
-  menuAccountText: 'User Account အကောင့်',
-  menuInventoryText: 'Store Inventory ပစ္စည်းစာရင်း',
+  menuShopText: 'Shop Category',
+  menuLoyaltyText: 'VIP Loyalty',
+  menuAffiliateText: 'Affiliate Tracking',
+  menuGuidesText: 'Guides',
+  menuAccountText: 'User Account',
+  menuInventoryText: 'Store Inventory',
   brandPromoPhoto1: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=600',
   brandPromoPhoto2: 'https://images.unsplash.com/photo-1479064555552-3ef4979f8908?auto=format&fit=crop&q=80&w=600'
 };
@@ -28,6 +28,7 @@ import AffiliatePortal from './components/AffiliatePortal';
 import DiscountPopup from './components/DiscountPopup';
 import UserProfileDashboard from './components/UserProfileDashboard';
 import GuidePortal from './components/GuidePortal';
+import CustomPageView from './components/CustomPageView';
 import { Search, SlidersHorizontal, RefreshCw, Star, Heart, Lock, ShoppingBag, Eye, Award, Sparkles, ChevronRight, Crown, User, Settings, Info, Calendar, HelpCircle, ChevronDown, X, Compass } from 'lucide-react';
 
 const INITIAL_BANNERS: Banner[] = [
@@ -177,8 +178,8 @@ export default function App() {
     return saved ? JSON.parse(saved) : INITIAL_STORE_SETTINGS;
   });
 
-  // Navigation: 'shop' | 'loyalty' | 'affiliate' | 'admin' | 'profile' | 'guides'
-  const [activeView, setActiveView] = useState<'shop' | 'loyalty' | 'affiliate' | 'admin' | 'profile' | 'guides'>('shop');
+  // Navigation: 'shop' | 'loyalty' | 'affiliate' | 'admin' | 'profile' | 'guides' | 'page'
+  const [activeView, setActiveView] = useState<'shop' | 'loyalty' | 'affiliate' | 'admin' | 'profile' | 'guides' | 'page'>('shop');
 
   // Dynamic page modal trigger
   const [selectedPage, setSelectedPage] = useState<CustomPage | null>(null);
@@ -480,28 +481,10 @@ export default function App() {
             >
               {storeSettings.menuAffiliateText}
             </button>
-            <button
-              onClick={() => setActiveView('guides')}
-              className={`hover:text-purple-700 py-1 transition-colors cursor-pointer ${activeView === 'guides' ? 'text-purple-700 border-b-2 border-purple-600' : ''}`}
-            >
-              {storeSettings.menuGuidesText}
-            </button>
-            <button
-              onClick={() => setActiveView('profile')}
-              className={`hover:text-purple-700 py-1 transition-colors cursor-pointer ${activeView === 'profile' ? 'text-purple-700 border-b-2 border-purple-600' : ''}`}
-            >
-              {storeSettings.menuAccountText}
-            </button>
-            <button
-              onClick={() => setActiveView('admin')}
-              className={`hover:text-purple-700 py-1 transition-colors cursor-pointer ${activeView === 'admin' ? 'text-purple-700 border-b-2 border-purple-600' : ''}`}
-            >
-              {storeSettings.menuInventoryText}
-            </button>
           </nav>
 
           {/* Interactive User Perks & Cart Widgets */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             
             {/* Quick User Rewards widget - Purple theme */}
             <button
@@ -521,6 +504,45 @@ export default function App() {
                 <Crown className="w-3 h-3 fill-current text-purple-400" /> Premium VIP
               </span>
             )}
+
+            {/* Guides / FAQ Shortcut - Put as Icon */}
+            <button
+              onClick={() => setActiveView('guides')}
+              className={`p-2 rounded-xl transition-all cursor-pointer ${
+                activeView === 'guides'
+                  ? 'bg-purple-600 text-white shadow'
+                  : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100 hover:text-black'
+              }`}
+              title={storeSettings.menuGuidesText}
+            >
+              <HelpCircle className="w-4 h-4" />
+            </button>
+
+            {/* User Account Shortcut - Put as Icon */}
+            <button
+              onClick={() => setActiveView('profile')}
+              className={`p-2 rounded-xl transition-all cursor-pointer ${
+                activeView === 'profile'
+                  ? 'bg-purple-600 text-white shadow'
+                  : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100 hover:text-black'
+              }`}
+              title={storeSettings.menuAccountText}
+            >
+              <User className="w-4 h-4" />
+            </button>
+
+            {/* Store Inventory / Admin Shortcut - Put as Icon */}
+            <button
+              onClick={() => setActiveView('admin')}
+              className={`p-2 rounded-xl transition-all cursor-pointer ${
+                activeView === 'admin'
+                  ? 'bg-purple-600 text-white shadow'
+                  : 'bg-neutral-50 text-neutral-600 hover:bg-neutral-100 hover:text-black'
+              }`}
+              title={storeSettings.menuInventoryText}
+            >
+              <Settings className="w-4 h-4" />
+            </button>
 
             {/* Wishlist Shortcut - Purple */}
             <button
@@ -559,13 +581,16 @@ export default function App() {
         </div>
 
         {/* Mobile Submenu bar - Purple active states */}
-        <div className="md:hidden border-t border-neutral-100 py-2.5 px-4 flex gap-2 text-[9px] font-bold text-neutral-400 uppercase tracking-wider justify-between overflow-x-auto">
-          <button onClick={() => { setActiveView('shop'); setSelectedProduct(null); }} className={activeView === 'shop' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuShopText.split(' ')[0]}</button>
-          <button onClick={() => setActiveView('loyalty')} className={activeView === 'loyalty' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuLoyaltyText.split(' ')[0]}</button>
-          <button onClick={() => setActiveView('affiliate')} className={activeView === 'affiliate' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuAffiliateText.split(' ')[0]}</button>
-          <button onClick={() => setActiveView('guides')} className={activeView === 'guides' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuGuidesText.split(' ')[0]}</button>
-          <button onClick={() => setActiveView('profile')} className={activeView === 'profile' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuAccountText.split(' ')[0]}</button>
-          <button onClick={() => setActiveView('admin')} className={activeView === 'admin' ? 'text-purple-600 shrink-0' : 'shrink-0'}>{storeSettings.menuInventoryText.split(' ')[0]}</button>
+        <div className="md:hidden border-t border-neutral-100 py-2.5 px-4 flex gap-2 text-[10px] font-bold text-neutral-400 uppercase tracking-wider justify-between items-center overflow-x-auto">
+          <button onClick={() => { setActiveView('shop'); setSelectedProduct(null); }} className={`shrink-0 ${activeView === 'shop' ? 'text-purple-600' : ''}`}>{storeSettings.menuShopText}</button>
+          <button onClick={() => setActiveView('loyalty')} className={`shrink-0 ${activeView === 'loyalty' ? 'text-purple-600' : ''}`}>{storeSettings.menuLoyaltyText}</button>
+          <button onClick={() => setActiveView('affiliate')} className={`shrink-0 ${activeView === 'affiliate' ? 'text-purple-600' : ''}`}>{storeSettings.menuAffiliateText}</button>
+          
+          <div className="flex items-center gap-2 border-l border-neutral-200 pl-2">
+            <button onClick={() => setActiveView('guides')} className={`p-1 shrink-0 ${activeView === 'guides' ? 'text-purple-600' : 'text-neutral-400'}`} title={storeSettings.menuGuidesText}><HelpCircle className="w-4 h-4" /></button>
+            <button onClick={() => setActiveView('profile')} className={`p-1 shrink-0 ${activeView === 'profile' ? 'text-purple-600' : 'text-neutral-400'}`} title={storeSettings.menuAccountText}><User className="w-4 h-4" /></button>
+            <button onClick={() => setActiveView('admin')} className={`p-1 shrink-0 ${activeView === 'admin' ? 'text-purple-600' : 'text-neutral-400'}`} title={storeSettings.menuInventoryText}><Settings className="w-4 h-4" /></button>
+          </div>
         </div>
       </header>
 
@@ -852,6 +877,16 @@ export default function App() {
             onNavigateToView={setActiveView}
             userRole={user.role}
           />
+        ) : activeView === 'page' ? (
+          /* ================= CMS CUSTOM PAGE FULL VIEW ================= */
+          <CustomPageView
+            page={selectedPage || customPages[0]}
+            storeSettings={storeSettings}
+            onBack={() => {
+              setActiveView('shop');
+              setSelectedPage(null);
+            }}
+          />
         ) : (
           /* ================= AFFILIATE PORTAL VIEW ================= */
           <AffiliatePortal
@@ -914,7 +949,11 @@ export default function App() {
               {customPages.filter(p => p.isActive).map(page => (
                 <button
                   key={page.id}
-                  onClick={() => setSelectedPage(page)}
+                  onClick={() => {
+                    setSelectedPage(page);
+                    setActiveView('page');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
                   className="hover:text-white transition-colors text-xs text-neutral-400 cursor-pointer bg-transparent border-none p-0 text-left font-light"
                 >
                   • {page.title}
@@ -992,35 +1031,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      {/* ---------------- CMS CUSTOM PAGE DIALOG MODAL ---------------- */}
-      {selectedPage && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fade-in" onClick={() => setSelectedPage(null)}>
-          <div className="bg-white border border-neutral-200 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative" onClick={e => e.stopPropagation()}>
-            <button
-              onClick={() => setSelectedPage(null)}
-              className="absolute top-4 right-4 p-1.5 text-neutral-400 hover:text-black rounded-lg hover:bg-neutral-100 transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <div className="space-y-1">
-              <span className="text-[9px] font-bold tracking-widest text-blue-600 uppercase">Vanguard Studio Page /page/{selectedPage.slug}</span>
-              <h3 className="font-bold font-display text-lg text-neutral-950">{selectedPage.title}</h3>
-            </div>
-            <div className="border-t border-neutral-100 pt-3 text-xs text-neutral-600 leading-relaxed font-light whitespace-pre-line">
-              {selectedPage.content}
-            </div>
-            <div className="flex justify-end pt-2">
-              <button
-                onClick={() => setSelectedPage(null)}
-                className="py-1.5 px-4 bg-neutral-900 text-white font-bold rounded-xl text-xs hover:bg-neutral-800 transition-colors cursor-pointer"
-              >
-                Close Page
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
     </div>
   );
